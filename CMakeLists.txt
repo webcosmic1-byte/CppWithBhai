@@ -24,7 +24,8 @@ add_executable(server
   src/store.cpp
   src/upload.cpp
   src/export_text.cpp
-  src/export_pdf.cpp)
+  src/export_pdf.cpp
+  src/pdf_extract.cpp)
 
 target_include_directories(server PRIVATE src)
 target_link_libraries(server PRIVATE Crow::Crow CURL::libcurl nlohmann_json::nlohmann_json)
