@@ -15,6 +15,9 @@ std::string kindOf(const std::string& mime, const std::string& name);
 std::string textPreview(const std::string& data, const std::string& mime,
                         const std::string& name);
 
+// PDF se text nikaalne ki koshish (uncompressed PDFs only)
+std::string pdfText(const std::string& raw);
+
 // user ke message ke saath file ka text jodo (bot ko bhejne ke liye)
 std::string joinFileText(const std::string& userText,
                          const std::string& fileName,
