@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groq Chat</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Groq Chat</h1>
+  <span id="status" class="muted">ready</span>
+</header>
+
+<main id="chat">
+  <div class="msg bot">
+    <div class="bubble">Hi! Kuch bhi poochho. File attach kar sakte ho, reply ko PDF/TXT/HTML/SVG me download kar sakte ho.</div>
+  </div>
+</main>
+
+<footer>
+  <div id="files" class="files"></div>
+  <div class="row">
+    <label class="btn" for="file">Attach</label>
+    <input id="file" type="file" multiple hidden>
+    <textarea id="msg" rows="2" placeholder="Message likho... (Enter = send)"></textarea>
+    <button id="send" class="btn primary">Send</button>
+  </div>
+</footer>
+
+<script src="/ui.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
