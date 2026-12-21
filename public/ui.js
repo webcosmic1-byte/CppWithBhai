@@ -64,6 +64,7 @@ function addFileCard(f) {
     }).catch(() => {});
   }
   html += '<a href="/file/' + f.id + '" target="_blank">download</a>';
+  if (f.kind !== 'text') html += ' <span class="muted">preview only</span>';
   card.innerHTML = html;
   document.getElementById('files').appendChild(card);
   return card;
