@@ -33,13 +33,23 @@ void addChatRoutes(crow::SimpleApp& app, const std::string& apiKey, const std::s
         }
 
         if (in.contains("files") && in["files"].is_array() && !msgs.empty()) {
+            std::string manifest, texts;
             for (size_t i = 0; i < in["files"].size(); ++i) {
                 Blob b;
                 if (!storeGet(in["files"][i].get<std::string>(), b)) continue;
                 std::string t = textPreview(b.data, b.mime, b.name);
-                if (t.empty()) continue;
-                msgs.back().content = joinFileText(msgs.back().content, b.name, t);
+                if (t.empty() && kindOf(b.mime, b.name) == "pdf") t = pdfText(b.data);
+                manifest += "- " + b.name + " (" + b.mime + ", " +
+                            std::to_string((long)b.data.size()) + " bytes)";
+                if (t.empty()) {
+                    manifest += " [text nahi padha ja saka]\n";
+                } else {
+                    manifest += "\n";
+                    texts += joinFileText("", b.name, t);
+                }
             }
+            if (!manifest.empty())
+                msgs.back().content += "\n\nAttached files:\n" + manifest + texts;
         }
 
         GroqReply gr = groqChat(msgs, apiKey, model);
