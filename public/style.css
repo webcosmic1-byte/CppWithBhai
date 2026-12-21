@@ -31,3 +31,9 @@ textarea:focus{border-color:#2563eb}
 .card a{color:#93c5fd}
 .spin{display:inline-block;width:10px;height:10px;border:2px solid #64748b;border-top-color:transparent;border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
+.bubble h3,.bubble h4,.bubble h5,.bubble h6{margin:10px 0 4px;color:#7dd3fc;font-size:15px}
+.bubble div{margin:3px 0}
+.bubble ul{margin:4px 0 4px 18px;padding:0}
+.bubble li{margin:2px 0}
+.bubble strong{color:#fff}
+.bubble a{color:#93c5fd}
