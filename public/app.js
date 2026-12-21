@@ -69,3 +69,7 @@ async function upload(f) {
   };
   reader.readAsDataURL(f);
 }
+
+// sab load ho gaya - page ke watchdog ke liye
+window.__ready = true;
+statusEl.textContent = "ready";
