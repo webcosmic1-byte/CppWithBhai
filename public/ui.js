@@ -3,20 +3,9 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// ```code``` aur `inline` ko samajhta hai, baaki text escape karta hai
+// poori markdown rendering md.js ke renderMd() me hai
 function fmt(s) {
-  const parts = String(s).split('```');
-  let out = '';
-  parts.forEach((p, i) => {
-    if (i % 2 === 1) {
-      const nl = p.indexOf('\n');
-      const body = nl >= 0 ? p.slice(nl + 1) : p;
-      out += '<pre><code>' + escapeHtml(body) + '</code></pre>';
-    } else {
-      out += escapeHtml(p).replace(/`([^`]+)`/g, '<code>$1</code>');
-    }
-  });
-  return out;
+  return renderMd(s);
 }
 
 const chatEl = () => document.getElementById('chat');
