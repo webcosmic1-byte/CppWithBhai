@@ -37,3 +37,7 @@ textarea:focus{border-color:#2563eb}
 .bubble li{margin:2px 0}
 .bubble strong{color:#fff}
 .bubble a{color:#93c5fd}
+.bubble table{border-collapse:collapse;margin:8px 0;width:100%;font-size:13px}
+.bubble th,.bubble td{border:1px solid #334155;padding:5px 8px;text-align:left}
+.bubble th{background:#0b1220;color:#7dd3fc}
+.bubble hr{border:0;border-top:1px solid #334155;margin:10px 0}
