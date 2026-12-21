@@ -1,4 +1,3 @@
-const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('msg');
 const fileEl = document.getElementById('file');
 const statusEl = document.getElementById('status');
