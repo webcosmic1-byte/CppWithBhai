@@ -1,15 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Groq Chat</title>
-<link rel="stylesheet" href="/style.css">
+<title>Groq Chat v3</title>
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <header>
   <h1>Groq Chat</h1>
-  <span id="status" class="muted">ready</span>
+  <span class="muted">v3</span>
+  <span id="status" class="muted">loading...</span>
 </header>
 
 <main id="chat">
@@ -26,11 +27,25 @@
     <textarea id="msg" rows="2" placeholder="Message likho... (Enter = send)"></textarea>
     <button id="send" class="btn primary">Send</button>
   </div>
-  <br> <br>
-  <p> &copy; Copyright 2026. Made By Prem Prakash. </p>
 </footer>
 
-<script src="/ui.js"></script>
-<script src="/app.js"></script>
+<script>
+// koi bhi JS error seedha page pe dikhe - console kholne ki zaroorat nahi
+window.__err = function (m) {
+  var s = document.getElementById('status');
+  if (s) { s.textContent = 'ERROR: ' + m; s.style.color = '#f87171'; }
+};
+window.onerror = function (msg, src, line) {
+  window.__err(msg + ' @ ' + String(src || '').split('/').pop() + ':' + line);
+};
+window.addEventListener('unhandledrejection', function (e) {
+  window.__err(String(e.reason));
+});
+setTimeout(function () {
+  if (!window.__ready) window.__err('app.js chali nahi - hard refresh karo ya deploy check karo');
+}, 2500);
+</script>
+<script src="/ui.js?v=3"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>
