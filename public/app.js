@@ -3,6 +3,7 @@ const fileEl = document.getElementById('file');
 const statusEl = document.getElementById('status');
 const history = [];
 const fileIds = [];
+let pending = 0;
 
 document.getElementById('send').onclick = send;
 inputEl.addEventListener('keydown', e => {
@@ -17,6 +18,10 @@ fileEl.addEventListener('change', () => {
 });
 
 async function send() {
+  if (pending > 0) {
+    statusEl.textContent = 'file upload ho raha hai, 1 sec ruko...';
+    return;
+  }
   const text = inputEl.value.trim();
   if (!text) return;
   inputEl.value = '';
@@ -49,10 +54,11 @@ async function upload(f) {
   }
   const reader = new FileReader();
   reader.onload = async () => {
-    const b64 = String(reader.result).split(',')[1] || '';
-    const body = { name: f.name, data: b64 };
-    if (f.type) body.mime = f.type;
+    pending++;
     try {
+      const b64 = String(reader.result).split(',')[1] || '';
+      const body = { name: f.name, data: b64 };
+      if (f.type) body.mime = f.type;
       const res = await fetch('/api/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -62,9 +68,13 @@ async function upload(f) {
       if (!d.ok) throw new Error(d.error || 'upload fail');
       fileIds.push(d.id);
       addFileCard(d);
-      statusEl.textContent = d.kind === 'text' ? 'file attach hui (bot ko jayegi)' : 'file attach hui (preview)';
+      statusEl.textContent = d.kind === 'text'
+        ? 'file attach hui (bot ko jayegi)'
+        : 'file attach hui (preview + bot ko naam jayega)';
     } catch (e) {
       addMsg('bot', 'Upload error: ' + escapeHtml(e.message));
+    } finally {
+      pending--;
     }
   };
   reader.readAsDataURL(f);
