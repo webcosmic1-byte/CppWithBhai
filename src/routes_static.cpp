@@ -24,6 +24,9 @@ void addStaticRoutes(crow::SimpleApp& app) {
     CROW_ROUTE(app, "/ui.js")([]() {
         return htmlResp(readFile("public/ui.js"), "text/javascript; charset=utf-8");
     });
+    CROW_ROUTE(app, "/md.js")([]() {
+        return htmlResp(readFile("public/md.js"), "text/javascript; charset=utf-8");
+    });
     CROW_ROUTE(app, "/style.css")([]() {
         return htmlResp(readFile("public/style.css"), "text/css; charset=utf-8");
     });
